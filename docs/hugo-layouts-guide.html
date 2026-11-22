@@ -825,6 +825,8 @@ layouts/docs/api/page.html   <span class="comment"># 对应 content/docs/api/ �
                 <td>
                   由 <code>outputs.home = ["html", "rss", "json"]</code> 这类配置启用。
                   输出格式名 + 媒体后缀，例如 <code>home.json</code>、<code>section.rss.xml</code>。
+                  输出文件仍是 <code>/index.json</code>；旧的 <code>index.json.json</code>
+                  可能仍被兼容，但不建议新写。
                 </td>
               </tr>
               <tr>
@@ -839,14 +841,6 @@ layouts/docs/api/page.html   <span class="comment"># 对应 content/docs/api/ �
                 <td><code>index.html</code></td>
                 <td>旧版首页模板。</td>
                 <td>新系统中不再作为首页模板；请用 <code>home.html</code>。</td>
-              </tr>
-              <tr>
-                <td><code>index.json.json</code></td>
-                <td>旧式首页 JSON 模板。</td>
-                <td>
-                  本项目 paged 主题仍在使用并可以正常构建；新写法建议迁移为
-                  <code>home.json</code>。
-                </td>
               </tr>
             </tbody>
           </table>
@@ -948,12 +942,12 @@ layouts/_shortcodes/media/audio.html   <span class="comment"># 名字带路径�
     │   │   └── ...                     <span class="comment"># header、footer、toc 等</span>
     │   ├── _shortcodes/
     │   │   └── projects.html           <span class="comment"># {{&lt; projects &gt;}} 的实现</span>
-    │   ├── baseof.list.html            <span class="comment"># list.html 的 base 变体</span>
-    │   ├── list.html                   <span class="comment"># section 等列表页的 fallback</span>
+    │   ├── baseof.html                 <span class="comment"># 页面骨架：header + block main + footer</span>
+    │   ├── list.html                   <span class="comment"># define "main"，section 等列表页 fallback</span>
     │   ├── single.html                 <span class="comment"># 普通文章页</span>
     │   ├── taxonomy.html               <span class="comment"># 分类总览页</span>
     │   ├── 404.html
-    │   └── index.json.json             <span class="comment"># 首页 JSON 输出（旧式命名）</span>
+    │   └── home.json                   <span class="comment"># 首页 JSON 输出</span>
     └── static/css/projects.css         <span class="comment"># 项目卡片样式</span></code></pre>
 
         <h3>6.1 页面是怎么被渲染的</h3>
@@ -964,7 +958,8 @@ layouts/_shortcodes/media/audio.html   <span class="comment"># 名字带路径�
           </li>
           <li>
             主题没有 <code>section.html</code>，所以 Hugo 回退到
-            <code>layouts/list.html</code>；而 <code>baseof.list.html</code> 作为它的 base 变体被套用。
+            <code>layouts/list.html</code>。该文件只包含 <code>define "main"</code>，
+            因此 <code>layouts/baseof.html</code> 被套用，输出 header、main、footer 的完整页面。
             页面标题、正文和项目卡片因此正常输出。
           </li>
           <li>
