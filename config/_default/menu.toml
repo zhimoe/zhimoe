@@ -9,18 +9,6 @@ url = "/projects/"
 weight = 2
 
 [[main]]
-name = "编程"
-url = "/categories/编程/"
+name = "gist"
+url = "/gists/"
 weight = 3
-
-[[main]]
-name = "翻译"
-url = "/categories/翻译/"
-weight = 4
-
-[[main]]
-name = "随想"
-url = "/categories/随想/"
-weight = 5
-
-

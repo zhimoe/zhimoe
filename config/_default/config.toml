@@ -42,3 +42,7 @@ xhtml = false
 # 注意：该列表是 allowlist, 需要同时保留站点用到的 text/markdown
 [security]
 allowContent = ['^text/html$', '^text/markdown$']
+
+# 构建时抓取 Gist 文件列表需要走系统代理（本地开发环境）
+[security.http]
+proxyFromEnvironment = true

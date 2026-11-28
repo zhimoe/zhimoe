@@ -8,6 +8,10 @@ name: publish github pages
 on:
   push:
     branches: [ main ]
+  # 每小时重建一次，用于同步 Gist 中新增/删除的文件列表
+  schedule:
+    - cron: '17 * * * *'
+  workflow_dispatch:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
 jobs:
@@ -29,7 +33,7 @@ jobs:
       - name: Setup Hugo
         uses: peaceiris/actions-hugo@v2
         with:
-          hugo-version: '0.164.0'
+          hugo-version: '0.170.1'
       # Step 3 - Clean and don't fail
       - name: Clean public directory
         run: rm -rf public

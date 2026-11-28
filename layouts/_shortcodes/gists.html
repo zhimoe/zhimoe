@@ -1,0 +1,35 @@
+{{- $id := .Page.Params.gist_id -}}
+{{- $user := default "zhimoe" .Page.Params.gist_user -}}
+{{- if not $id -}}
+<p class="gist-status is-error">请在页面 front matter 中配置 <code>gist_id</code>。</p>
+{{- else -}}
+{{- $url := printf "https://gist.github.com/%s/%s.json?cachebust=%d" $user $id now.Unix -}}
+{{- $files := slice -}}
+{{- with try (resources.GetRemote $url) -}}
+  {{- with .Err -}}
+    {{- warnf "gists shortcode: failed to fetch %s: %s" $url . -}}
+  {{- else with .Value -}}
+    {{- $data := .Content | transform.Unmarshal -}}
+    {{- with $data.files -}}{{- $files = . -}}{{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $manifest := dict "files" $files -}}
+{{- $gistUrl := printf "https://gist.github.com/%s/%s" $user $id -}}
+<div class="gist-notes" data-gist-id="{{ $id }}" data-gist-user="{{ $user }}">
+  <script type="application/json" class="gist-manifest">{{ $manifest | jsonify | safeJS }}</script>
+  <div class="gist-toolbar">
+    <label class="gist-filter-wrap">
+      <span class="visually-hidden">筛选笔记</span>
+      <input class="gist-filter" type="search" placeholder="筛选笔记…" autocomplete="off" spellcheck="false">
+    </label>
+    <a class="gist-source" href="{{ $gistUrl }}" target="_blank" rel="noopener">GitHub Gist ↗</a>
+  </div>
+  <p class="gist-status{{ if not $files }} is-error{{ end }}" role="status" aria-live="polite"{{ if $files }} hidden{{ end }}>
+    {{- if not $files -}}无法读取 Gist 文件列表，请直接访问 <a href="{{ $gistUrl }}">GitHub Gist</a>。{{- end -}}
+  </p>
+  <div class="gist-list" hidden></div>
+  <noscript>
+    <p>Gist 内容需要启用 JavaScript 才能加载。你可以直接访问 <a href="{{ $gistUrl }}">GitHub Gist</a> 查看。</p>
+  </noscript>
+</div>
+{{- end -}}
