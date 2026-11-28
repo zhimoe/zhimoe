@@ -8,9 +8,9 @@ name: publish github pages
 on:
   push:
     branches: [ main ]
-  # 每小时重建一次，用于同步 Gist 中新增/删除的文件列表
+  # 每 12 小时重建一次，用于同步 Gist 中新增/删除的文件列表
   schedule:
-    - cron: '17 * * * *'
+    - cron: '17 */12 * * *'
   workflow_dispatch:
 
 # A workflow run is made up of one or more jobs that can run sequentially or in parallel
