@@ -1,7 +1,17 @@
 +++
-title = "项目"
-subtitle = "最近在写的一些开源项目"
-description = "zhimoe 最近在维护的开源项目：Nimi、MyGo Work、EnvMan 和 mdict-rs。"
+title = "Projects"
+
+[[projects]]
+name = "Ni Agent"
+url = "https://github.com/zhimoe/ni-agent"
+description = "用 Nim 编写的终端编码 Agent：流式输出、工作区工具与 Pi 兼容的配置，支持多模型供应商、会话恢复、MCP 与进程沙箱。"
+tech = ["Nim", "Agent", "Terminal"]
+
+[[projects]]
+name = "knit"
+url = "https://github.com/zhimoe/knit"
+description = "面向多仓库与多 Agent 的轻量 Git 桌面工作台：Nim + nimi（WebView2）原生宿主，TypeScript 绘制界面，集成 Log、Diff、冲突合并与内置终端。"
+tech = ["Nim", "Git", "Desktop"]
 
 [[projects]]
 name = "Nimi"
@@ -44,6 +54,6 @@ description = "自用的编程字体改造合集：中英混排、等宽终端�
 tech = ["Fonts", "Python", "Typography"]
 +++
 
-这里收录我最近在维护的几个开源项目，完整的列表见 [GitHub @zhimoe](https://github.com/zhimoe)。
+最近在维护的几个开源项目，完整的列表见 [GitHub @zhimoe](https://github.com/zhimoe)。
 
 {{< projects >}}
