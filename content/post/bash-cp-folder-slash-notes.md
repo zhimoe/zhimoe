@@ -1,5 +1,5 @@
 +++
-title = 'sufffix slash in cp and dockerfile'
+title = 'suffix slash in cp and dockerfile'
 date = '2026-08-09T22:37:32+08:00'
 categories = ['编程']
 tags = ['code','bash']
