@@ -2,8 +2,8 @@
 title = "Projects"
 
 [[projects]]
-name = "Ni Agent"
-url = "https://github.com/zhimoe/ni-agent"
+name = "Niya"
+url = "https://github.com/zhimoe/niya"
 description = "用 Nim 编写的终端编码 Agent：流式输出、工作区工具与 Pi 兼容的配置，支持多模型供应商、会话恢复、MCP 与进程沙箱。"
 tech = ["Nim", "Agent", "Terminal"]
 
