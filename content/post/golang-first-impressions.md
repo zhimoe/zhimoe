@@ -34,7 +34,7 @@ golang 的错误处理有两个问题，一是繁琐，整个代码充斥的 if 
 还有一个问题，涉及 io 的场景，每个 defer close 也是会返回一个 error 需要处理，所以一个请求 + 处理 需要处理两三个 error，没办法一次处理，对于代码可读性影响还是蛮大的。
 
 ### 空值设计
-这个问题其实比错误处理还搞笑，一个 int 你无法判断是 nil 还是 0。还有感觉 golang 的 json 序列化就是玩的，也不知道 golang web 开发前后端是怎么约定空值的，前端还需要额外约定的 json 明显属于 json 包设计有 bug 就这么用了十几年。当然 1.24 的 `omitzero` 可以解决一部分问题。[JSON 包新提案：用“omitzero”解决编码中的空值困局](https://tonybai.com/2024/09/12/solve-the-empty-value-dilemma-in-json-encoding-with-omitzero/)
+这个问题其实比错误处理还搞笑，一个 int 你无法判断是 nil 还是 0。还有感觉 golang 的 json 序列化就是玩的，也不知道 golang web 开发前后端是怎么约定空值的，前端还需要额外约定空值处理明显属于 json 包设计有 bug 就这么用了十几年。当然 1.24 的 `omitzero` 可以解决一部分问题。[JSON 包新提案：用“omitzero”解决编码中的空值困局](https://tonybai.com/2024/09/12/solve-the-empty-value-dilemma-in-json-encoding-with-omitzero/)
 
 ### interface 的胖指针 nil 比较问题
 ```go
@@ -86,7 +86,7 @@ func IsNilInterface(i interface{}) bool {
 ```
 
 ### 其他
-time 格式、for-range 的变量捕获问题这些就不吐槽了，官方也在不停修复，但是感觉 golang 和 golang 那些项目都是发版跟玩似的（说的就是 hugo 你），严肃语言怎么也不会把 `omitepmty` 不支持 time 这种东西发布出来吧，把工作甩给前端开发么？
+time 格式、for-range 的变量捕获问题这些就不吐槽了，官方也在不停修复，但是感觉 golang SDK 和 golang 的项目都是发版跟玩似的（说的就是 hugo 你），严肃语言怎么也不会把 `omitepmty` 不支持 time 这种东西发布出来吧，把工作甩给前端开发么？
 
 ### 设计问题
 - Context 和其他语言的 ThreadLocal/contextvars 相比，真的太丑了，整个方法链被强制污染了，但是个人还能接收，至少满足显示易懂这个点。 
