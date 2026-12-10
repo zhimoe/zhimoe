@@ -2,6 +2,12 @@
 title = "Projects"
 
 [[projects]]
+name = "goru"
+url = "https://github.com/zhimoe/goru"
+description = "用 Go 编写的终端编码 Agent：基于 Google ADK for Go v2 与 Bubble Tea v2，支持多模型供应商、工作区工具、MCP、Hooks、子代理与 SQLite 会话。"
+tech = ["Go", "Agent", "Terminal"]
+
+[[projects]]
 name = "Niya"
 url = "https://github.com/zhimoe/niya"
 description = "用 Nim 编写的终端编码 Agent：流式输出、工作区工具与 Pi 兼容的配置，支持多模型供应商、会话恢复、MCP 与进程沙箱。"
