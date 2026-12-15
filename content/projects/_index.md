@@ -2,8 +2,8 @@
 title = "Projects"
 
 [[projects]]
-name = "goru"
-url = "https://github.com/zhimoe/goru"
+name = "mote"
+url = "https://github.com/zhimoe/mote"
 description = "用 Go 编写的终端编码 Agent：基于 Google ADK for Go v2 与 Bubble Tea v2，支持多模型供应商、工作区工具、MCP、Hooks、子代理与 SQLite 会话。"
 tech = ["Go", "Agent", "Terminal"]
 
